@@ -379,7 +379,7 @@ const loads = [
   loadPng16('data/aux1024.png'),
   loadPngRGBA('data/hydro1024.png?v=6'),
   loadPngRGBA('data/flow1024.png?v=4'),
-  new THREE.TextureLoader().loadAsync('data/sat.jpg?v=2').then(t => (tick(), t)),
+  new THREE.TextureLoader().loadAsync('data/sat.jpg?v=3').then(t => (tick(), t)),
 ];
 const [META, dRaw, auxRaw, hydroRaw, flowRaw, satTex] = await Promise.all(loads)
   .catch(err => { $('loadMsg').textContent = 'Could not load Martian terrain data. Reload to try again.'; throw err; });
