@@ -375,10 +375,10 @@ async function loadPngRGBA(url) {
 }
 const loads = [
   fetch('data/meta.json', { cache: 'no-store' }).then(r => r.json()).then(m => (tick(), m)),
-  loadPng16('data/d2048.png'),
-  loadPng16('data/aux1024.png'),
-  loadPngRGBA('data/hydro1024.png?v=6'),
-  loadPngRGBA('data/flow1024.png?v=4'),
+  loadPng16('data/d2048.png?v=2'),
+  loadPng16('data/aux1024.png?v=2'),
+  loadPngRGBA('data/hydro1024.png?v=7'),
+  loadPngRGBA('data/flow1024.png?v=5'),
   new THREE.TextureLoader().loadAsync('data/sat.jpg?v=3').then(t => (tick(), t)),
 ];
 const [META, dRaw, auxRaw, hydroRaw, flowRaw, satTex] = await Promise.all(loads)
