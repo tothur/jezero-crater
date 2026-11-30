@@ -126,7 +126,7 @@ test('createJezeroSim produces finite volcanic lava flows, ballistic bombs, rive
 
   const sMod = sim.sample(0.96);
   assert.equal(sMod.flowDeposits.length, 0);
-  assert.ok(sMod.smoke.length > 20, 'Expected Amazonian dust plumes');
+  assert.equal(sMod.smoke.length, 0, 'Modern Mars must have zero floating smoke/dust puffs');
 });
 
 test('data/meta.json & index.html contain strictly geological features and zero Perseverance rover data', () => {

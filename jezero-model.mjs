@@ -397,33 +397,7 @@ export function createJezeroSim(g, terrain) {
     //    via the CTX DEM open-channel hydraulic depth field (hydro1024.png) — zero blob stamps,
     //    zero artificial smoke/mist puffs in Pliva or Neretva canyons.
 
-    // C. Stages 7–8: Amazonian Wind Erosion & Drifting Martian Dust Plumes
-    if (ev.windDust > 0.04) {
-      const nDust = Math.floor(dustDevils.length * clamp(ev.windDust * 1.1, 0.25, 1));
-      for (let i = 0; i < nDust; i++) {
-        const dd = dustDevils[i];
-        const age = (((simT * 0.4 + dd.phase) % 60) + 60) % 60;
-        const f = age / 60;
-        const x = ((dd.x0 + f * dd.speed * 40 + 36000) % 72000) - 36000;
-        const z = ((dd.z0 + f * dd.speed * 18 + 36000) % 72000) - 36000;
-        const gy = surface(x, z);
-        const fade = smooth(0, 0.15, f) * (1 - smooth(0.65, 1.0, f));
-        smoke.push({
-          kind: 3,
-          x,
-          y: gy + 160 + f * 950,
-          z,
-          size: dd.size * (0.7 + 0.5 * f),
-          alpha: 0.22 * ev.windDust * fade,
-          color: COLORS.marsDust,
-          age,
-          life: 60,
-          heat: 0,
-          seed: dd.seed,
-          gy,
-        });
-      }
-    }
+    // C. Stages 7–8: Desiccation & Modern Mars — keep atmosphere crisp via fog/sky haze only (no floating dust puffs).
 
     return {
       smoke,
