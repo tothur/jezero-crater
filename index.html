@@ -319,8 +319,8 @@ body:not(.show-labels) .label { display: none; }
 <section class="modal" id="about" hidden aria-label="About this reconstruction">
   <div class="sheet narrow glass">
     <div class="sheet-head"><h2>Jezero Crater, Mars</h2><button class="close" id="aboutClose" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <p>This 78 × 78 km 3D reconstruction models the real topography of the 45 km-wide <strong>Jezero Crater</strong> on the northwestern margin of Isidis Planitia (18.35° N, 77.74° E) together with <strong>Jezero Mons</strong>, a 21 km-wide, 2 km-tall composite volcano perched on its southeastern rim.</p>
-    <p>The stratigraphic timeline traces ~3.9 billion years of peer-reviewed Martian planetary history: impact excavation into Nili Fossae bedrock; early volcanic activity and basaltic crater-floor flooding from Jezero Mons (Cuevas-Quiñones et al., <em>Commun. Earth Environ.</em> 2025); a closed-basin Noachian lake precipitating marginal carbonates (~−2,500 m MOLA); rising waters overtopping the eastern rim to carve the Pliva Vallis outlet spillway (−2,395 m MOLA; Fassett &amp; Head 2005; Goudge et al. 2015); sustained river inflows through Neretva and Sava Valles prograding the Western and Northern fan-deltas with 15–40 m lake-level swings (Mangold et al., <em>Science</em> 2021); late-stage catastrophic flash floods transporting meter-scale boulders; and 3.4 billion years of desiccation, wind erosion, and late impacts such as Belva Crater.</p>
+    <p>This 78 × 78 km 3D reconstruction models the real topography of the 45 km-wide <strong>Jezero Crater</strong> on the northwestern margin of Isidis Planitia (18.35° N, 77.74° E) together with <strong>Jezero Mons</strong>, a ~21 km-wide, ~1.5–2 km-tall proposed ancient composite volcano perched on its southeastern rim.</p>
+    <p>The stratigraphic timeline traces ~3.9 billion years of peer-reviewed Martian planetary history: impact excavation into ancient olivine- and carbonate-bearing Noachian crust; early explosive ash activity and igneous crater-floor emplacement potentially linked to Jezero Mons (Cuevas-Quiñones et al., <em>Commun. Earth Environ.</em> 2025; Farley et al., <em>Science</em> 2022); a closed-basin Noachian lake precipitating marginal carbonates along the western and northwestern shoreline (~−2,540 to −2,440 m MOLA; Horgan et al., <em>Icarus</em> 2020); rising waters overtopping the northeastern rim to carve the Pliva Vallis outlet spillway (−2,395 m MOLA; Fassett &amp; Head 2005; Goudge et al. 2015); sustained river inflows through Neretva and Sava Valles prograding the Western and Northern Gilbert fan-deltas as the closed lake dropped ~100 m to ~−2,490 to −2,500 m MOLA (recorded by Kodiak Butte foresets; Mangold et al., <em>Science</em> 2021); late-stage high-energy flash floods transporting meter-scale boulders; and >3 billion years of desiccation, wind erosion, and late impacts including the ~0.9 km Belva Crater.</p>
     <p>All water levels, river thalwegs, and volcanic slopes are computed directly on NASA's 20 m stereo CTX terrain model. The Blue Dusk lighting mode reproduces Mars's forward-scattered blue sunsets caused by micron-scale ferric dust.</p>
     <h3>Data &amp; Attribution</h3>
     <p>Topography: NASA/JPL-Caltech MRO CTX 20 m/px Stereo DTM (<code>M20_JezeroCrater_CTXDEM_20m</code>, USGS Astrogeology PDS Annex, MOLA areoid datum).</p>
@@ -338,8 +338,8 @@ body:not(.show-labels) .label { display: none; }
 </script>
 <script type="module">
 import * as THREE from 'three';
-import { createTabletop } from './quest-tabletop.mjs?v=20261130jez9';
-import { jezeroAgeGa, jezeroEvolution, jezeroHeight, JEZERO_GLSL, createJezeroSim } from './jezero-model.mjs?v=20261130jez9';
+import { createTabletop } from './quest-tabletop.mjs?v=20261130jez10';
+import { jezeroAgeGa, jezeroEvolution, jezeroHeight, JEZERO_GLSL, createJezeroSim } from './jezero-model.mjs?v=20261130jez10';
 import { clipmapCenter } from './terrain-lod.mjs';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -477,10 +477,10 @@ function state(p) {
 
 const STAGES = {
   impact: ['Impact Basin Excavation', 'An asteroid strikes the northwestern margin of Isidis Planitia ~3.9 billion years ago, carving the 45 km-wide Jezero impact basin into ancient olivine- and carbonate-bearing Noachian crust.'],
-  volcanism: ['Jezero Mons Volcanism', 'Jezero Mons — a 21 km-wide, 2 km-tall composite volcano on the southeastern crater rim — erupts ash plumes under low Martian gravity and pours dark basaltic lava flows onto the crater floor.'],
-  closed_lake: ['Closed-Basin Paleolake', 'Sustained Noachian runoff enters through Neretva and Sava Valles, racing across the crater floor to pool at the center and filling Jezero to ~−2,500 m MOLA (~200 m max depth). Alkaline lake water precipitates pale marginal carbonates along the western and northern shores.'],
+  volcanism: ['Jezero Mons Volcanism', 'Jezero Mons — a ~21 km-wide, ~1.5–2 km-tall proposed composite volcano on the southeastern rim — erupts ash plumes under low Martian gravity (3.72 m/s²) and may have fed basaltic lava flows onto the crater floor.'],
+  closed_lake: ['Closed-Basin Paleolake', 'Sustained Noachian runoff enters through Neretva and Sava Valles, racing across the crater floor to pool at the center and filling Jezero to ~−2,500 m MOLA (~200 m max depth). Alkaline lake water precipitates pale marginal carbonates along the western and northwestern shores.'],
   highstand: ['Open-Basin Highstand & Breach', 'Lake waters climb to −2,395 m MOLA (~305 m max depth) and overtop the northeastern crater rim, incising the Pliva Vallis outlet spillway as water cascades eastward toward Isidis Planitia.'],
-  deltas: ['Western & Northern Fan-Deltas', 'Rivers coursing down Neretva and Sava Valles deposit fine-grained clay and silt across prograding deltas. Preserved foreset beds at Kodiak Butte record 15–40 m lake-level swings over millennia.'],
+  deltas: ['Western & Northern Fan-Deltas', 'Rivers coursing down Neretva and Sava Valles prograde fine-grained Gilbert fan-deltas. Preserved foresets at Kodiak Butte record the lake dropping ~100 m below the outlet breach (to ~−2,490 to −2,500 m MOLA) with fluctuating closed-basin levels.'],
   flash_floods: ['Late-Stage Flash Floods', 'As Mars’s climate dries (~3.5–3.4 Ga), intense episodic storm floods tear through Neretva Vallis, capping the delta front with coarse conglomerate and meter-scale boulders as the lake shrinks.'],
   desiccation: ['Desiccation & Wind Erosion', 'The paleolake vanishes permanently. Over three billion years of Amazonian winds strip back the delta front, isolate Kodiak Butte, and later impacts excavate Belva Crater on the western fan.'],
   modern: ['Modern Jezero Crater', 'Jezero Crater today: a hyper-arid dusty desert preserving its 45 km rim, breached inlet and outlet canyons, eroded sedimentary fan-deltas, marginal carbonate ring, and Jezero Mons on the southeastern rim.'],

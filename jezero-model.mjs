@@ -56,12 +56,12 @@ export function jezeroEvolution(u) {
     } else if (x < 0.54) {
       lakeMola = mix(-2500, -2395, smooth(0.40, 0.48, x));
     } else if (x < 0.68) {
-      // Documented ~15-40 m lake-level drop & oscillation during Western Fan-Delta topset progradation (Mangold et al. 2021)
-      // Keeps the growing Western Fan-Delta topset (-2401..-2455 m) emerging right at lake level!
-      const swing = 16 * Math.sin((x - 0.54) / 0.14 * Math.PI * 2.5);
-      lakeMola = mix(-2420, -2472, (x - 0.54) / 0.14) + swing;
+      // Documented ~100 m closed-system lake-level drop (to ~-2490..-2500 m MOLA, Mangold et al. 2021 Science)
+      // with meter-to-tens-of-meter fluctuations during Western Fan-Delta & Kodiak Butte topset/foreset progradation!
+      const swing = 14 * Math.sin((x - 0.54) / 0.14 * Math.PI * 2.5);
+      lakeMola = mix(-2420, -2495, (x - 0.54) / 0.14) + swing;
     } else {
-      lakeMola = mix(-2472, -2706, smooth(0.68, 0.835, x));
+      lakeMola = mix(-2495, -2706, smooth(0.68, 0.835, x));
     }
   }
   const lakeActive = smooth(-2700, -2676, lakeMola);
