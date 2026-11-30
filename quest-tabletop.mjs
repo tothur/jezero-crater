@@ -2292,7 +2292,10 @@ export function createTabletop({
     }
     g.fillStyle = st.erupting ? '#ffbe8d' : 'rgba(205, 216, 232, 0.72)';
     g.font = `600 26px ${UI_FONT}`;
-    g.fillText((st.erupting && st.clockText) || st.timeText || 'Geological time', timeX, 74, 510);
+    const timeLabel = st.timeText && st.clockText
+      ? `${st.timeText} · ${st.clockText}`
+      : (st.timeText || st.clockText || 'Geological time');
+    g.fillText(timeLabel, timeX, 74, 510);
 
     g.fillStyle = '#ffffff';
     g.font = `600 44px ${UI_FONT}`;
@@ -2353,7 +2356,7 @@ export function createTabletop({
     for (let i = 1; i < stageBands.length; i++) {
       const b = stageBands[i];
       const x = tl.tx0 + b.p0 * len;
-      const isEruptMark = b.phase === 'fountain' || b.phase === 'overflow';
+      const isEruptMark = b.phase === 'volcanism';
       g.fillStyle = isEruptMark ? 'rgba(255, 148, 78, 0.78)' : 'rgba(218, 228, 242, 0.32)';
       rrect(g, x - 1.5, y + 14, 3, 7, 1.5);
       g.fill();
